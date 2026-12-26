@@ -1,0 +1,47 @@
+{
+  "name": "dsh-ntr-bot-bridge",
+  "version": "0.1.0",
+  "description": "DSH backend compatibility bridge preventing DS Bot cache-affinity sessionId rewriting on dsh-ntr ACP requests.",
+  "repository": "github:Tatakaisama/dsh-ntr-bot-bridge",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "ds-bot",
+    "dsh-ntr",
+    "acp",
+    "bridge"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check src/match.js && node --check src/bridge.js && node --check src/history.js && node --check scripts/recover-history.mjs",
+    "test": "node --test test/*.test.mjs",
+    "recover-history": "node scripts/recover-history.mjs --dry-run"
+  }
+}
